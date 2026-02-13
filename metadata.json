@@ -1,0 +1,8 @@
+{
+  "name": "Suave a lo Max",
+  "description": "The ultimate romantic AI experience: Transform portraits, animate photos, and get expert dating advice with a suave touch.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
