@@ -6,9 +6,10 @@ interface ProfileViewProps {
   gallery: GeneratedPortrait[];
   onBack: () => void;
   onSelectPortrait: (p: GeneratedPortrait) => void;
+  onOpenFeedback: () => void;
 }
 
-const ProfileView: React.FC<ProfileViewProps> = ({ gallery, onBack, onSelectPortrait }) => {
+const ProfileView: React.FC<ProfileViewProps> = ({ gallery, onBack, onSelectPortrait, onOpenFeedback }) => {
   return (
     <div className="flex flex-col h-full bg-background-dark">
       <header className="px-6 pt-12 pb-6 flex items-center justify-between">
@@ -20,7 +21,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ gallery, onBack, onSelectPort
       </header>
 
       <div className="flex-1 overflow-y-auto px-6 pb-10 hide-scrollbar">
-        <div className="flex items-center gap-4 mb-8 p-5 bg-gradient-to-br from-card-dark to-background-dark rounded-2xl border border-white/5 shadow-xl">
+        <div className="flex items-center gap-4 mb-6 p-5 bg-gradient-to-br from-card-dark to-background-dark rounded-2xl border border-white/5 shadow-xl">
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center p-2 border border-primary/20">
             <span className="material-icons-round text-primary text-4xl">person_outline</span>
           </div>
@@ -32,6 +33,23 @@ const ProfileView: React.FC<ProfileViewProps> = ({ gallery, onBack, onSelectPort
             </div>
           </div>
         </div>
+
+        {/* Feedback Affordance */}
+        <button 
+          onClick={onOpenFeedback}
+          className="w-full mb-8 p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center justify-between transition-all group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+              <span className="material-icons-round">feedback</span>
+            </div>
+            <div className="text-left">
+              <p className="text-sm font-bold text-white">Help us improve</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest">Send Feedback</p>
+            </div>
+          </div>
+          <span className="material-icons-round text-slate-600 group-hover:text-primary group-hover:translate-x-1 transition-all">chevron_right</span>
+        </button>
 
         <div className="flex items-center justify-between mb-4">
           <h4 className="text-sm font-bold text-slate-400 uppercase tracking-widest">Recent Works</h4>

@@ -7,6 +7,7 @@ import LiveCoachView from './components/LiveCoachView';
 import ProfileView from './components/ProfileView';
 import GeneratingView from './components/GeneratingView';
 import EditorView from './components/EditorView';
+import FeedbackView from './components/FeedbackView';
 
 const App: React.FC = () => {
   const [view, setView] = useState<AppView>('studio');
@@ -44,18 +45,22 @@ const App: React.FC = () => {
                 <ProfileView 
                   gallery={gallery} 
                   onBack={() => setView('studio')} 
-                  onSelectPortrait={(p) => { setActivePortrait(p.imageUrl); setView('editor'); }} 
+                  onSelectPortrait={(p) => { setActivePortrait(p.imageUrl); setView('editor'); }}
+                  onOpenFeedback={() => setView('feedback')}
                 />
               )}
               {view === 'editor' && activePortrait && (
                 <EditorView imageUrl={activePortrait} onBack={() => setView('studio')} onReset={() => setView('studio')} />
+              )}
+              {view === 'feedback' && (
+                <FeedbackView onBack={() => setView('profile')} />
               )}
             </>
           )}
         </div>
 
         {/* Bottom Navigation */}
-        {view !== 'generating' && view !== 'editor' && (
+        {view !== 'generating' && view !== 'editor' && view !== 'feedback' && (
           <nav className="h-20 glass border-t border-white/10 flex items-center justify-around px-6 pb-2">
             <NavBtn icon="auto_awesome" label="Studio" active={view === 'studio'} onClick={() => setView('studio')} />
             <NavBtn icon="chat_bubble" label="Coach" active={view === 'assistant'} onClick={() => setView('assistant')} />

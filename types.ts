@@ -14,7 +14,7 @@ export interface GeneratedPortrait {
   timestamp: number;
 }
 
-export type AppView = 'studio' | 'assistant' | 'live' | 'profile' | 'generating' | 'editor';
+export type AppView = 'studio' | 'assistant' | 'live' | 'profile' | 'generating' | 'editor' | 'feedback';
 
 export interface ImageAdjustments {
   brightness: number;
